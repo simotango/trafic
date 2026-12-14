@@ -1,0 +1,7 @@
+numpy==1.26.4
+pandas==2.1.4
+pyspark==3.5.3
+delta-spark==3.2.0
+great-expectations==0.18.22
+mlflow-skinny==2.18.0
+kafka-python-ng==2.2.3

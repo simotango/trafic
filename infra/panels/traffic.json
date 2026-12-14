@@ -1,0 +1,189 @@
+{
+  "uid": "trafic",
+  "title": "Chicago — Santé du traitement",
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Événements émis",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "traffic_emitted",
+          "legendFormat": "Événements émis"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Lignes Bronze du flux",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "traffic_bronze_stream",
+          "legendFormat": "Lignes Bronze du flux"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Lignes rejetées",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "traffic_rejected",
+          "legendFormat": "Lignes rejetées"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Clés communes aux deux voies",
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "traffic_overlap",
+          "legendFormat": "Clés communes aux deux voies"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Dernière publication, âge en secondes",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - traffic_published",
+          "legendFormat": "Dernière publication, âge en secondes"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Disponibilité de la restitution",
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"chicago\"}",
+          "legendFormat": "Disponibilité de la restitution"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Erreur absolue moyenne en km/h",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "traffic_mae",
+          "legendFormat": "Erreur absolue moyenne en km/h"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Lignes uniques en Gold",
+      "gridPos": {
+        "x": 12,
+        "y": 21,
+        "h": 7,
+        "w": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "city"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "traffic_gold",
+          "legendFormat": "Lignes uniques en Gold"
+        }
+      ]
+    }
+  ]
+}

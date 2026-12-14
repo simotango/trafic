@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicago · Trafic et itinéraires</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#162e36;font:15px 'Segoe UI',Arial,sans-serif;--blue:#224de3;--soft:#567076}header{background:#102f38;color:white;display:flex;align-items:center;justify-content:space-between;padding:16px 3vw;gap:18px}header strong{font-weight:700;font-size:21px;letter-spacing:-.7px}header strong:before{content:'↱';font:700 24px Arial;color:#9deaaf;margin-right:11px}header span{font-size:13px;color:#c5e8e1}main{width:min(1540px,96%);margin:auto}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-1.3px;font-weight:650;margin:0 0 2px}h2{font-size:19px;margin:0 0 15px;letter-spacing:-.45px}.intro,.line,.actions,.stats,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.intro{margin:23px 0 20px}small,footer,.sub{font-size:13px;color:var(--soft)}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c9d4d1;border-radius:7px;background:white;padding:8px 12px}button:hover{background:#edf4ff;border-color:#9eb4de}button:focus-visible,select:focus-visible{outline:3px solid #98d0f6}button:disabled{opacity:.48;cursor:default}select{max-width:100%;font-size:14px;width:100%;height:42px}label{font-size:13px;font-weight:600}label select{margin-top:4px;font-weight:400}.grid{display:grid;grid-template-columns:minmax(315px,355px) 1fr;border:1px solid #d8dfd9;background:#fff;border-radius:14px;overflow:hidden}aside{padding:20px;z-index:1;border-right:1px solid #cfdbd7}aside label{display:block;margin:10px 0}#swap{font-size:14px;padding:4px 10px;color:var(--blue)}.line h2{margin:0}.clock{font-variant-numeric:tabular-nums;font-size:23px;letter-spacing:-.6px}input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer;margin:10px 0 3px}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--soft)}.time{padding:9px 0 14px}#go{font-size:13px}.result{border-top:1px solid #d8dfdb;padding:13px 0 8px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;font-variant-numeric:tabular-nums}.result strong{font-size:22px;letter-spacing:-.6px}.result small{text-align:right}.result:nth-child(1){color:var(--blue)}.result b:before{content:"";display:inline-block;width:18px;border-top:4px solid currentColor;vertical-align:middle;margin-right:8px}.result:nth-child(2) b:before{border-top-style:dashed}.gain{background:#e4f6ec;color:#105842;padding:11px 12px;border-radius:6px;font-size:14px;margin:5px 0 10px;line-height:1.5}.actions button{flex:1;white-space:nowrap;font-size:13px}.actions #incident{background:#172f3a;color:white;border-color:transparent}.actions #incident.active{background:#a33b27}.view{position:relative;min-height:535px;background:#ebefe9;overflow:hidden}.view svg{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}.view svg:active{cursor:grabbing}.legend,.controls,.badge{position:absolute;background:#fff;box-shadow:0 2px 12px #17313515;border:1px solid #d9e1dd;border-radius:8px;padding:11px 14px;font-size:12px}.badge{top:16px;left:16px;font-weight:600;color:#163c48;max-width:76%}.controls{right:14px;top:15px;display:grid;padding:0;overflow:hidden}.controls button{border:none;border-radius:0;font-size:20px}.legend{bottom:14px;left:14px;display:flex;gap:15px;flex-wrap:wrap;max-width:95%}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.stats{margin:18px 0;background:#fff;border:1px solid #dbe0da;border-radius:12px;padding:17px 22px;gap:15px}.stats strong{display:block;font-size:25px;letter-spacing:-.7px;margin-top:4px}.stats>div{flex:1;min-width:140px}details{background:white;border:1px solid #d7dfda;border-radius:10px;margin:12px 0;padding:15px 19px}summary{font-weight:600;cursor:pointer}table{width:100%;font-size:14px;border-collapse:collapse;margin-top:12px}td,th{text-align:left;border-top:1px solid #e2e9e5;padding:8px 4px}td:nth-last-child(-n+2),th:nth-last-child(-n+2){text-align:right}footer{margin:20px 0 36px}a{color:#2253ab}.scroll{overflow:auto}p{line-height:1.5;margin:9px 0}#method{max-width:920px}.mode{width:auto;min-width:218px}.dim{color:var(--soft);font-size:13px}#msg{font-size:13px;color:#96371b}#cube{width:auto;margin-left:10px}.focus{cursor:crosshair}#traffic{cursor:pointer}#map text{font-family:'Segoe UI',Arial,sans-serif;pointer-events:none}#map circle[data-n]{cursor:pointer}#map circle[data-n]:hover{fill:#224de3;stroke:white;stroke-width:3}#map .lane:hover{stroke:#162e36;stroke-width:6}
+@media(max-width:845px){.grid{grid-template-columns:1fr}.view{min-height:460px}aside{border:0}main{width:94%}.intro{margin:17px 0 12px}header span{font-size:11px;text-align:right}header strong{font-size:17px;white-space:nowrap}.legend{gap:9px;left:8px;right:8px;padding:10px}.mode{width:100%}.stats{padding:13px}.stats strong{font-size:21px}.stats>div{min-width:125px}.badge{font-size:11px}.actions button{padding:9px 5px}td,th{font-size:12px}}
+</style></head>
+<body>
+<header><strong>Chicago Trafic</strong><span id="origin"></span></header>
+<main><div class="intro"><div><h1>Quel trajet prend le moins de temps ?</h1><span class="sub">Réseau artériel de Chicago. Les durées restent des estimations pédagogiques.</span></div><select class="mode" id="mode" aria-label="Source des vitesses"><option value="prediction">Prévision à 10 minutes</option><option value="speeds">Trafic simulé à l’heure choisie</option><option value="obs">Archive du 30 avril 2026</option></select></div>
+<div class="grid"><aside>
+<div class="line"><h2>Itinéraire</h2><button id="swap" title="Inverser le trajet">⇅ Inverser</button></div>
+<label>Départ A<select id="from"></select></label>
+<label>Arrivée B<select id="to"></select></label>
+<div class="time"><div class="line"><b class="clock" id="clock"></b><button id="go">▶ Lecture</button></div>
+<input type="range" id="slider" aria-label="Heure de simulation" min="0" max="143" value="50"><div class="ticks" id="ticks"><span>00 h</span><span>06 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div>
+<div id="results" aria-live="polite"></div>
+<div class="actions"><button id="incident">Fermer un tronçon</button><button id="reset">Réinitialiser</button></div><p id="msg"></p><button id="example" style="font-size:13px;width:100%" hidden>Essayer Garfield / Halsted → Ashland / 47th</button></aside>
+<div class="view" id="view"><svg id="map" role="img" aria-label="Réseau et tracé comparé des deux itinéraires"></svg>
+<div class="badge" id="badge">Chicago</div><div class="controls"><button id="plus" aria-label="Zoom avant">+</button><button id="minus" aria-label="Zoom arrière">−</button><button id="fit" aria-label="Cadrer l’itinéraire">⌖</button><button id="all" aria-label="Voir tout le réseau" title="Tout le réseau">↔</button></div>
+<div class="legend"><span><i style="background:#429882"></i>Fluide</span><span><i style="background:#efa22a"></i>Ralenti</span><span><i style="background:#de5e47"></i>Très ralenti</span><span><i style="background:#aeb7b6"></i>Sans mesure</span></div></div></div>
+<div id="stats" class="stats"></div>
+<details open><summary>Tronçons de l’itinéraire le plus rapide</summary><div class="scroll" id="segments"></div></details>
+<details><summary>Analyse par rue et par heure</summary><p class="dim" id="cubeNote"></p><label>Rue <select id="cube"></select></label><div class="scroll" id="breakdown"></div></details>
+<details><summary>Données et méthode de calcul</summary><div id="method"></div></details>
+<footer><span>Schéma géographique simplifié, sans guidage routier. Un clic sur un carrefour déplace A, puis B.</span><a href="https://data.cityofchicago.org/d/n4j6-wkkf" target="_blank" rel="noopener">City of Chicago, Traffic Tracker ↗</a></footer></main>
+<script>
+'use strict';
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),E=D.edges,N=D.nodes,byId=new Map(E.map((e,i)=>[e.id,{...e,i}]));
+const fr=(n,p=1)=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:p,maximumFractionDigits:p});
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function duration(x){let s=Math.round(60*x);return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
+function time(i){return String(Math.floor(i%144/6)).padStart(2,'0')+':'+String(i%6*10).padStart(2,'0')}
+let block=null,focus='from',camera=null,playing=null,current=null,drag=null;
+function path(a,b,v,dist=false){
+ const adj=new Map(),cost=new Map([[a,0]]),q=new Set([a]),back=new Map();
+ for(let i=0;i<E.length;i++){const e=E[i];if(e.id===block||!(v[i]>0))continue;
+ if(!adj.has(e.u))adj.set(e.u,[]);adj.get(e.u).push([e,e.km*60/v[i]])}
+ while(q.size){let u=null;for(let n of q)if(u===null||cost.get(n)<cost.get(u))u=n;
+  q.delete(u);if(u===b)break;
+  for(const [e,t] of adj.get(u)||[]){let c=cost.get(u)+(dist?e.km:t);
+   if(c<(cost.get(e.v)??Infinity)){back.set(e.v,[e,t]);cost.set(e.v,c);q.add(e.v)}}}
+ if(!cost.has(b))return null;
+ let ids=[],km=0,min=0;while(b!==a){const [e,t]=back.get(b);ids.unshift(e.id);km+=e.km;min+=t;b=e.u}
+ return {ids,km,min}
+}
+const coord=n=>[(N[n].x+87.7)*82800,(41.9-N[n].y)*111100];
+function draw(fit=false,whole=false){
+ const {a,b,v,fast,short}=current,W=$('view').clientWidth,H=$('view').clientHeight;
+ if(!W||!H)return;
+ const routeIds=[...(fast?.ids||[]),...(short?.ids||[])];
+ if(fit||!camera){
+ let pts=(whole?Object.keys(N):[a,b,...routeIds.flatMap(k=>[byId.get(k).u,byId.get(k).v])]).map(coord);
+ let xs=pts.map(x=>x[0]),ys=pts.map(x=>x[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+ camera={x:x+w/2,y:y+h/2,s:Math.min((W-115)/Math.max(w,2000),(H-175)/Math.max(h,1800))}}
+ const pt=n=>{let [x,y]=coord(n);return [(x-camera.x)*camera.s+W/2,(y-camera.y)*camera.s+H/2]};
+ const ln=e=>{const [x,y]=pt(e.u),[u,w]=pt(e.v);return 'M'+x.toFixed(1)+' '+y.toFixed(1)+'L'+u.toFixed(1)+' '+w.toFixed(1)};
+ let svg='<g stroke-linecap="round" stroke-linejoin="round" fill="none">';
+ const shown=new Set(),labels=[];let pick=[];
+ for(let i=0;i<E.length;i++){const e=E[i],[x,y]=pt(e.u),[x2,y2]=pt(e.v);if(Math.max(x,x2)<0||Math.min(x,x2)>W||Math.max(y,y2)<0||Math.min(y,y2)>H)continue;
+ let c=!v[i]?'#aeb7b6':v[i]/e.base<.5?'#de5e47':v[i]/e.base<.75?'#efa22a':'#429882';
+ const d=ln(e),off=1.5,angle=Math.atan2(y2-y,x2-x);
+ svg+='<path d="'+d+'" transform="translate('+(-Math.sin(angle)*off)+' '+(Math.cos(angle)*off)+')" class="lane" stroke="'+c+'" stroke-width="2.3" opacity=".83"><title>'+esc(e.street)+' '+e.direction+' · '+(v[i]?fr(v[i])+' km/h':'sans mesure')+'</title></path>';
+ let tx=(x+x2)/2,ty=(y+y2)/2;
+ if(tx>72&&tx<W-92&&ty>80&&ty<H-65&&!shown.has(e.street)&&labels.every(k=>Math.abs(tx-k[0])>106||Math.abs(ty-k[1])>50)){
+   shown.add(e.street);labels.push([tx,ty]);pick.push('<text x="'+tx+'" y="'+(ty-7)+'">'+esc(e.street)+'</text>')}}
+ svg+='</g><g text-anchor="middle" fill="#4c676a" font-size="11" stroke="#ebefe9" stroke-width="4" paint-order="stroke">'+pick.join('')+'</g>';
+ for(let n of D.core){let [x,y]=pt(n);if(x<0||y<0||x>W||y>H)continue;svg+='<circle data-n="'+n+'" cx="'+x+'" cy="'+y+'" r="4" fill="#fff" stroke="#708789"><title>'+esc(N[n].name)+'</title></circle>'}
+ function trace(ids,c,w,dash=''){return '<path fill="none" stroke="'+c+'" pointer-events="none" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'" d="'+ids.map(k=>ln(byId.get(k))).join('')+'"/>'}
+ if(fast)svg+=trace(short.ids,'#fff',8)+trace(short.ids,'#283d48',4.5,'6 7')+trace(fast.ids,'white',10)+trace(fast.ids,'#224de3',6);
+ if(block){let e=byId.get(block),[x,y]=pt(e.u),[x2,y2]=pt(e.v);svg+=trace([block],'#b73029',5,'4 4')+'<g transform="translate('+((x+x2)/2)+' '+((y+y2)/2)+')"><circle r="11" fill="#b73029"/><path d="M-6 0H6" stroke="white" stroke-width="3"/></g>'}
+ for(const [n,txt] of [[a,'A'],[b,'B']]){let [x,y]=pt(n);svg+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(txt==='A'?'#102f38':'#224de3')+'" stroke="white" stroke-width="3"/><text font-weight="700" x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="white">'+txt+'</text>'}
+ $('map').setAttribute('viewBox','0 0 '+W+' '+H);$('map').innerHTML=svg
+}
+function table(head,rows){return '<table><thead><tr>'+head.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function update(refit=true){
+ const a=$('from').value,b=$('to').value,mode=$('mode').value,arch=mode==='obs',state=D.states[+$('slider').value],v=arch?E.map(e=>e.obs):state[mode];
+ $('slider').disabled=arch||D.states.length===1;$('go').disabled=$('slider').disabled;
+ $('example').hidden=!arch;$('ticks').hidden=arch;
+ $('ticks').style.display=arch?'none':'flex';
+ if(D.mode==='spark')$('ticks').innerHTML='<span>00 h</span><span>'+time(D.states.at(-1).step)+'</span>';
+ $('clock').textContent=arch?'01:10':time(state.step);
+ $('badge').textContent=arch?'Archive du 30/04/2026 à 01:10':(mode==='prediction'?'Prévision pour '+time(state.step+1):'Simulation à '+time(state.step))+' · Chicago';
+ const fast=path(a,b,v),short=path(a,b,v,true);current={a,b,v,fast,short};
+ const result=(r,t)=>'<div class="result"><b>'+t+'</b><strong>'+duration(r.min)+'</strong><span class="dim">'+r.ids.length+' tronçons</span><small>'+fr(r.km,2)+' km</small></div>';
+ $('results').innerHTML=fast?result(fast,'Plus rapide')+result(short,'Plus court')+'<div class="gain">'+(a===b?'Même carrefour.':short.min-fast.min<.01?'Le trajet le plus court est aussi le plus rapide.':'<b>'+duration(short.min-fast.min)+' gagnées</b> pour '+fr(fast.km-short.km,2)+' km de plus.')+'</div>':'<p>Aucun chemin avec ces vitesses. '+(arch?'Les tronçons sans mesure sont exclus. Essayez le mode simulé.':'Rouvrez le tronçon ou modifiez les points.')+'</p>';
+ $('segments').innerHTML=fast?.ids.length?table(['N°','Rue','Sens','Distance','Vitesse','Durée'],fast.ids.map(k=>{const e=byId.get(k);return [k,e.street,e.direction,fr(e.km,2)+' km',fr(v[e.i])+' km/h',duration(e.km*60/v[e.i])]})):'<p>Aucun tronçon à parcourir.</p>';
+ $('incident').disabled=!block&&!fast?.ids.length;$('incident').classList.toggle('active',!!block);
+ $('incident').textContent=block?'Rouvrir le tronçon':'Fermer un tronçon';
+ $('msg').textContent=block?'Fermeture simulée sur '+byId.get(block).street+' (n° '+block+').':arch?'Seules les vitesses strictement positives sont utilisables.':'';
+ const ok=v.filter(x=>x>0),slow=v.filter((s,i)=>s>0&&s<.5*E[i].base).length;
+ $('stats').innerHTML=[['Vitesses disponibles',ok.length+' / '+E.length],['Vitesse moyenne',fr(ok.reduce((a,b)=>a+b,0)/ok.length)+' km/h'],['Tronçons très ralentis',fr(100*slow/ok.length)+' %'],['Carrefours sélectionnables',D.core.length]].map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ draw(refit)
+}
+function cube(){
+ let rows={},street=$('cube').value;
+ if(D.cube){for(let r of D.cube)if(r.street===street)rows[r.hour]=[r.n,r.avg_speed*r.n,r.slow]}
+ else for(let s of D.states){let hour=Math.floor(s.step%144/6),r=rows[hour]??=[0,0,0];E.forEach((e,i)=>{if(e.street===street){r[0]++;r[1]+=s.speeds[i];r[2]+=s.speeds[i]<.5*e.base?1:0}})}
+ $('breakdown').innerHTML=table(['Heure','Mesures','Vitesse moyenne','Très ralenti'],Object.entries(rows).map(([h,r])=>[h+' h',r[0],fr(r[1]/r[0])+' km/h',fr(100*r[2]/r[0])+' %']))
+}
+function stop(){clearInterval(playing);playing=null;$('go').textContent='▶ Lecture'}
+function init(){
+ const opts=D.core.slice().sort((x,y)=>N[x].name.localeCompare(N[y].name)).map(n=>'<option value="'+n+'">'+esc(N[n].name)+' · '+n+'</option>').join('');
+ for(let k of ['from','to']){$(k).innerHTML=opts;$(k).onchange=()=>update()}
+ $('slider').max=D.states.length-1;
+ $('from').value='187';$('to').value='487';$('slider').value=Math.min(50,D.states.length-1);
+ $('origin').textContent=D.mode==='local'?'Simulation hors ligne · OLS NumPy':'Gold Delta Lake · Spark MLlib · Rejeu Kafka';
+ $('cube').innerHTML=[...new Set(E.map(e=>e.street))].sort().map(t=>'<option>'+esc(t)+'</option>').join('');
+ $('cube').value='Western';$('cube').onchange=cube;
+ $('cubeNote').textContent=D.cube?'Cube Gold, toutes les observations réconciliées par heure locale.':'Journée simulée de démonstration. La fermeture manuelle ne modifie pas les mesures.';
+ const m=D.model;
+ $('method').innerHTML='<p>La ville de Chicago a arrêté ses mises à jour le 30 avril 2026. L’extrait contient 1 000 tronçons et 305 vitesses positives. Les heures affichées sont locales. Chaque ligne relie les extrémités publiées, avec regroupement à 75 m. Les virages interdits et les rues manquantes limitent l’usage du graphe.</p><p>Le mode simulé utilise une médiane par rue, ou la médiane globale à défaut. Le rapport à cette référence définit les couleurs, sous 50 % en rouge, de 50 à moins de 75 % en orange, à partir de 75 % en vert. Les deux sens peuvent différer. Seuls les carrefours de la composante principale sont proposés.</p><p>Dijkstra additionne les minutes estimées sur chaque tronçon ou les kilomètres. Une seule grille de vitesses s’applique au trajet entier. Les temps de parcours restent estimatifs.</p><p>Prévision à dix minutes par '+esc(m.model)+'. Erreur absolue moyenne de '+fr(m.scores.mae,3)+' km/h sur '+fr(m.test,0)+' exemples simulés, contre '+fr(m.naive.mae,3)+' km/h en conservant la vitesse précédente.</p>';
+ $('go').onclick=()=>{if(playing)return stop();$('go').textContent='Ⅱ Pause';playing=setInterval(()=>{$('slider').value=(+$('slider').value+1)%D.states.length;update(false)},1000)};
+ $('swap').onclick=()=>{let a=$('from').value;$('from').value=$('to').value;$('to').value=a;update()};
+ $('slider').oninput=()=>update();$('mode').onchange=()=>{stop();block=null;update()};
+ $('example').onclick=()=>{block=null;$('from').value='9';$('to').value='70';update()};
+ $('incident').onclick=()=>{stop();let ids=current.fast?.ids||[];block=block?null:(ids.includes(397)?397:ids[Math.floor(ids.length/2)]);update()};
+ $('reset').onclick=()=>{stop();block=null;focus='from';$('mode').value='prediction';$('from').value='187';$('to').value='487';$('slider').value=Math.min(50,D.states.length-1);update()};
+ $('all').onclick=()=>draw(true,true);$('fit').onclick=()=>draw(true);
+ function zoom(z){camera.s=Math.min(.7,Math.max(.005,camera.s*z));draw()}
+ $('plus').onclick=()=>zoom(1.4);$('minus').onclick=()=>zoom(1/1.4);
+ let map=$('map');map.onpointerdown=e=>{if(e.target.dataset.n){$(focus).value=e.target.dataset.n;focus=focus==='from'?'to':'from';update();return}map.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,c:{...camera}}};
+ map.onpointermove=e=>{if(!drag)return;camera.x=drag.c.x-(e.clientX-drag.x)/camera.s;camera.y=drag.c.y-(e.clientY-drag.y)/camera.s;draw()};
+ map.onpointerup=map.onpointercancel=()=>drag=null;window.addEventListener('resize',()=>draw(true));cube();update();
+}
+init();
+if(D.mode==='spark'&&location.protocol.startsWith('http'))setInterval(async()=>{try{let res=await fetch('/version',{cache:'no-store'});if(res.ok&&(await res.text())!==D.version)location.reload()}catch{}},7000)
+</script></body></html>
