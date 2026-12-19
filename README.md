@@ -4,6 +4,10 @@ Ce projet calcule le chemin le plus rapide sur un graphe orienté de 1 000 tron�
 
 ## 1. Essai immédiat
 
+Pour comparer **deux voitures en mouvement**, ouvrir [la navigation dynamique](out/Chicago-Navigation.html), puis cliquer sur **Lancer le trajet**. À 08 h 23, la voiture turquoise réévalue le temps restant et évite un ralentissement sur Western. L’orange suit le trajet initial. Le [guide de navigation](navigation/README.md) propose aussi un exemple de changement de route déclenché par les seules mesures de trafic et explique la connexion au flux Kafka de la version Windows.
+
+### Tableau de bord initial
+
 Ouvrir **out/Chicago.html** dans Chrome, Edge ou Firefox. Le fichier contient le réseau, le modèle local et 144 instants du neuvième jour. Il fonctionne sans connexion et sans bibliothèque externe.
 
 1. Conserver les points 187 et 487, l’heure de 8 h 20 et la prévision à dix minutes. L’option rapide prend 33 min 55 s pour 12,91 km, contre 41 min 40 s pour 11,99 km.

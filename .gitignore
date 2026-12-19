@@ -5,3 +5,10 @@
 *.part
 historique*.csv
 runtime/
+windows/build/
+windows/release/
+out/*.exe
+out/*.zip
+out/Chicago-Navigation.html
+*.log
+node_modules/

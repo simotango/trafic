@@ -1,0 +1,101 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicago • Deux voitures en mouvement</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#162f3b;--blue:#095ce0;--muted:#546c78;--edge:#d9e3e8;--green:#007968;--paper:#fff;--radius:15px}
+body{margin:0;font:15px "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f7f9fa;font-variant-numeric:tabular-nums}
+button,select{font:inherit;cursor:pointer;border:1px solid #cbd8df;background:#fff;color:inherit;border-radius:10px;padding:10px 12px;min-width:0}
+button{font-weight:600;transition:background .18s}button:hover:not(:disabled){background:#edf4ff}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #68aaf7;outline-offset:2px}
+button:disabled,select:disabled{cursor:default;opacity:.58}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.primary:hover:not(:disabled){background:#0646b6}
+header,.row,.actions,.directions,.brand,.switch,.metrics,.tags,.detail,.hud{display:flex;align-items:center;gap:11px}
+header,.row,.detail,.metrics,.hud{justify-content:space-between}
+header{padding:12px 24px;background:#fff;border-bottom:1px solid var(--edge);height:65px}
+.brand{font-size:20px;letter-spacing:-.7px}.brand svg{width:34px;height:34px}.brand span{font-size:14px;letter-spacing:0;font-weight:450;border-left:1px solid var(--edge);padding-left:15px;margin-left:3px;color:var(--muted)}
+.tags{font-size:13px}.tags b{font-size:16px}.tags span:before{content:"";display:inline-block;vertical-align:2px;width:8px;height:8px;border-radius:50%;background:#00a788;margin-right:7px}
+main{display:grid;grid-template-columns: minmax(0,1fr) clamp(355px,30vw,430px);height:calc(100dvh - 65px);min-height:605px}
+aside{background:#fff;border-left:1px solid var(--edge);overflow:auto;scrollbar-width:thin}
+section{padding:20px 23px;border-bottom:1px solid var(--edge)}
+h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.65px;line-height:1.15}h2{font-size:17px;letter-spacing:-.35px}
+.sub,small{color:var(--muted);font-size:13px;line-height:1.5}.sub{margin-top:7px}
+.kicker{text-transform:uppercase;letter-spacing:1.15px;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px}
+#edit{font-size:13px;border:none;background:#ecf4ff;color:#054fae;padding:7px 10px}
+.metrics{margin-top:19px}.metrics>div{display:grid;gap:1px}.metrics b{font-size:20px;letter-spacing:-.4px}
+#fill{background:var(--blue);height:100%;border-radius:6px}.bar{height:5px;background:#e8eef1;border-radius:6px;margin-top:16px}
+#change{font-size:20px;line-height:1.2;color:var(--green);letter-spacing:-.5px;margin:6px 0 9px;font-weight:700}
+#choices{display:grid;gap:7px;margin:13px 0}
+.detail{padding:11px 13px;border-radius:11px;background:#f3f6f8}.detail.chosen{background:#eaf2ff;color:#09469f}
+.detail strong{font-size:16px;white-space:nowrap}.detail span{display:block;font-weight:600}
+.detail span:before{content:"";display:inline-block;width:18px;border-top:3px dashed #778798;margin-right:7px;vertical-align:4px}
+.chosen span:before{border-top:4px solid var(--blue)}
+.detail small{display:block;margin-left:25px;font-size:12px}
+#why{line-height:1.5;font-size:14px}#impact{margin-top:9px;font-size:13px;color:var(--muted)}
+#log{display:grid;gap:13px;margin-top:14px;font-size:14px}#log div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px}
+#log time{font-weight:600;color:var(--muted)}#log small{grid-column:2}
+.stage{position:relative;overflow:hidden;background:#e9eeeb;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.float{position:absolute;z-index:2;box-shadow:0 3px 10px #1a3c5317,0 14px 38px #193a530c;background:#fff;border:1px solid #11395414;border-radius:var(--radius)}
+.directions{left:20px;top:20px;max-width:calc(100% - 99px);padding:13px 20px 15px 14px;background:#123e43;color:white;gap:14px}
+.directions b{font-size:22px;letter-spacing:-.5px}.directions small{display:block;color:#daf1ee;font-size:14px}.directions #arrow{font:700 43px/1 "Segoe UI Symbol",sans-serif;color:#a6eed8}
+.zooms{right:20px;top:20px;display:grid;gap:0;overflow:hidden}.zooms button{width:45px;height:44px;border:none;border-radius:0;font-size:22px;padding:0;display:grid;place-items:center}
+.zooms button+button{border-top:1px solid var(--edge)}
+.zooms [aria-pressed=true]{color:var(--blue);background:#eaf2ff}
+.zooms svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.9;fill:none}
+.console{bottom:20px;left:20px;right:20px;max-width:740px;margin:auto;padding:13px 15px}
+.hud{margin:0 1px 12px;font-size:14px}.hud b{font-size:17px}.actions{gap:7px}.actions button{padding:11px 14px;white-space:nowrap}.actions .primary{flex:1;min-width:105px}
+.actions select{font-size:14px;max-width:89px;padding:11px 6px}
+#reset{font-size:22px;line-height:19px}
+#notice{background:#e8f9f2;color:#075f52;margin-bottom:12px;padding:10px 11px;border-radius:9px;font-size:14px;font-weight:600}
+.settings{display:grid;gap:11px;margin-top:16px}label{font-size:13px;color:#36535f;display:grid;gap:5px}
+#form select,details select{width:100%;font-size:14px;color:var(--ink)}
+summary{cursor:pointer;font-weight:600}details{margin-top:14px;font-size:14px}summary+div{margin-top:11px}details p{margin-top:9px}
+#sim{font-size:13px}#sim button{flex:1;font-size:13px;padding:10px 6px;margin-top:7px}#clear{width:100%}
+#example{font-size:13px;color:var(--blue);border:none;padding:4px 0;justify-self:start}#form input{accent-color:var(--blue)}
+#hint{padding:13px 22px;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-height:810px){section{padding:14px 18px}.metrics{margin-top:10px}.detail{padding:8px 11px}#choices{margin:9px 0}.directions{top:14px;left:14px}.console{bottom:14px}}
+@media(max-width:980px){.console{left:10px;right:10px;padding:11px}.actions button{padding:11px 8px;font-size:14px}.actions .primary{min-width:90px}.brand span{display:none}.hud small{font-size:12px}.hud b{font-size:15px}}
+@media(max-width:815px){header{height:54px;padding:9px 13px}.brand{font-size:17px}.brand svg{width:28px}.tags{font-size:12px}.tags b{font-size:14px}main{display:block;height:auto;min-height:0}.stage{height:60dvh;min-height:433px;max-height:680px}.console{bottom:10px}.directions{top:11px;left:11px;padding:9px 12px;max-width:calc(100% - 70px)}.directions b{font-size:17px}.directions small{font-size:13px}.directions #arrow{font-size:30px}.zooms{right:10px;top:11px}.zooms button{width:39px;height:39px}.actions button{font-size:13px}.actions select{font-size:13px}.hud{margin-bottom:8px}.hud small{max-width:49%;text-align:right}.hud b{font-size:14px}.actions{gap:5px}aside{overflow:visible;border:0}section{padding:14px 16px}.metrics{margin-top:10px}.metrics b{font-size:18px}h1{font-size:20px}#notice{font-size:13px;margin-bottom:8px}#change{font-size:18px}}
+@media(max-width:415px){.actions .primary{min-width:0}.actions button{padding:10px 6px}.actions select{max-width:58px;padding:10px 1px}.brand{gap:5px}.tags{gap:6px}.hud b{font-size:13px}.tags span{font-size:11px}#reset{font-size:19px}.console{padding:8px}.hud small{font-size:11px}}
+#feed{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+#feed button{font-size:13px;padding:7px 10px}#feed button[aria-pressed=true]{color:#fff;background:#123e43}
+#feed a{font-size:13px;color:#0953bf;margin-left:auto}
+#source[data-off=true]:before{background:#de6e35}
+.detail span{overflow-wrap:anywhere}.detail strong{font-size:15px}
+@media(max-width:370px){.brand b{font-size:15px}.tags{gap:3px}.tags span{font-size:10px}.actions button{font-size:12px}.actions select{max-width:47px}.detail strong{font-size:13px}}
+#pair{display:grid;gap:7px;margin-top:13px}#pair>div{padding:8px 11px;border-radius:9px;background:#edf5ff;color:#074597;border-left:5px solid #167cf9}#pair>div+div{background:#fff4e5;border-color:#f1830b;color:#913f06}#pair small{display:block;color:inherit}#pair b{font-size:14px}
+#winner{font-weight:650;line-height:1.4;padding-top:9px;font-size:15px}
+#two{font-size:12px;line-height:1.2;min-height:43px;white-space:normal;width:54px;padding:4px}
+@media(max-width:815px){#pair{grid-template-columns:1fr 1fr}#pair .row{display:block}#pair b{display:block}#pair small{font-size:12px}.stage{height:56dvh;min-height:430px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#095ce0"/><path d="M7 24 17 6l10 18-10-4z" fill="#fff"/></svg><b>Chicago</b><span>Navigation</span></div><div class="tags"><span id="source">Trafic simulé</span><b id="clock"></b></div></header>
+<main><div class="stage">
+<canvas id="map" aria-label="Carte de Chicago avec deux voitures, bleue adaptative et orange sur le trajet fixe"></canvas>
+<div class="directions float"><div id="arrow"></div><div><b id="turn"></b><small id="street"></small></div></div>
+<div class="zooms float"><button title="Zoom avant" id="plus">+</button><button title="Zoom arrière" id="minus">−</button>
+<button title="Voir le trajet entier" id="all"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+<button title="Suivre les deux voitures" aria-label="Suivre les deux voitures" id="follow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/><circle cx="12" cy="12" r="2"/></svg></button><button id="two">Voir les 2</button></div>
+<div class="float console"><div id="notice" role="status" hidden></div><div class="hud"><b id="now"></b><small id="tick"></small></div>
+<div class="actions"><button class="primary" id="start">Démarrer</button><button id="step">Prochain relevé</button><select id="rate" aria-label="Vitesse de lecture"><option value="10">×10</option><option value="30">×30</option><option value="60" selected>×60</option><option value="75">×75</option><option value="120">×120</option></select><button id="reset" title="Repartir du début" aria-label="Repartir du début">↻</button></div></div></div>
+<aside>
+<section><div id="feed" hidden><button id="live">Flux Kafka</button><button id="replay">Rejeu</button><a href="/dashboard" target="_blank" rel="noreferrer">Tableau de bord ↗</a></div><div class="row"><div class="kicker">Destination</div><button id="edit">Modifier</button></div><h1 id="dest"></h1>
+<div class="settings" hidden id="form">
+<label>Départ<select id="from"></select></label><label>Destination<select id="to"></select></label>
+<label>Heure de départ<select id="hour"></select></label>
+<button id="example">Revenir à l’exemple de 18 h 20</button>
+<button class="primary" id="apply">Calculer le trajet</button><div id="error" role="alert"></div></div>
+<div id="pair"><div><div class="row"><b>Bleue · Adaptative</b><b id="eta0"></b></div><small id="car0"></small></div><div><div class="row"><b>Orange · Fixe</b><b id="eta1"></b></div><small id="car1"></small></div></div><div id="winner"></div></section>
+<section><div class="row"><div class="kicker" id="decision"></div></div><div id="change"></div>
+<p class="sub" id="origin"></p><div id="choices"></div><p id="why"></p><p id="impact"></p>
+<details id="sim"><summary>Tester un incident</summary><div><label>Prochaine voie à perturber<select id="road"></select></label><div class="actions"><button id="slow">Limiter à 3 km/h</button><button id="block">Fermer la voie</button></div><button id="clear" hidden>Lever l’incident</button></div></details>
+</section>
+<section><div class="row"><h2>Journal du trajet</h2><small id="count"></small></div><div id="log"></div><button id="csv" style="margin-top:15px;font-size:13px">Exporter les deux trajets en CSV</button></section>
+<div id="hint">La bleue recalcule son trajet à chaque relevé. L’orange garde le trajet initial. Les deux voitures sont décalées à l’écran quand elles occupent le même point. Simulation sur 1 000 tronçons du Chicago Traffic Tracker. Les vitesses sont simulées.</div>
+</aside></main>
+<script>
+const DATA=/*DATA*/null;
+/*ENGINE*/
+/*TRIP*/
+/*MAP*/
+/*APP*/
+</script></body></html>
